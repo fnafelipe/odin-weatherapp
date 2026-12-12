@@ -1,0 +1,31 @@
+{
+  "name": "odin-weatherapp",
+  "version": "1.0.0",
+  "description": "weather app for TOP",
+  "homepage": "https://github.com/fnafelipe/odin-weatherapp#readme",
+  "bugs": {
+    "url": "https://github.com/fnafelipe/odin-weatherapp/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fnafelipe/odin-weatherapp.git"
+  },
+  "license": "ISC",
+  "author": "fnafelipe",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "webpack",
+    "dev": "npx webpack serve"
+  },
+  "devDependencies": {
+    "css-loader": "^7.1.5",
+    "eslint": "^10.16.0",
+    "html-webpack-plugin": "^5.6.8",
+    "style-loader": "^4.0.0",
+    "webpack": "^5.113.0",
+    "webpack-cli": "^7.3.3",
+    "webpack-dev-server": "^6.2.1"
+  }
+}
