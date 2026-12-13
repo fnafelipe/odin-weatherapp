@@ -7,21 +7,67 @@
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <form class="weather-form">
-      <input
-        type="text"
-        class="localization-input"
-        id="localization"
-        name="localization"
-        minlength="3"
-        maxlength="50"
-        placeholder="Localization"
-        required
-      />
+      <div class="pagebar">Weather App</div>
+    <main>
 
-      <button type="submit" class="search-btn">Search</button>
-    </form>
+      <div class="search-div">
+        <form class="weather-form">
+          <input
+            type="text"
+            class="localization-input"
+            id="localization"
+            name="localization"
+            minlength="3"
+            maxlength="50"
+            placeholder="Localization"
+            required
+          />
 
-    <p class="result"></p>
+          <button type="submit" class="search-btn">Search</button>
+
+          <button class="auto-loc">loc</button>
+        </form>
+      </div>
+
+      <div class="scales-btns">
+        <button class="cel"></button>
+
+        <button class="fah"></button>
+      </div>
+
+      <div class="current-weather">
+        <h1 class="current-address">Teresina, PI, Brasil</h1>
+
+        <h2 class="current-condition">coudly</h2>
+
+        <span class="current-icon">CLOUD</span>
+
+        <h2 class="current-temp">temp</h2>
+
+        <h3 class="current-feel">feel</h3>
+
+        <h3 class="current-humi">humi</h3>
+
+        <h3 class="current-wind">wind</h3>
+
+        <h3 class="current-dew">dew</h3>
+      </div>
+
+      <div class="week-days">
+        <div class="mon">mon</div>
+
+        <div class="tue">tue</div>
+
+        <div class="wed">wed</div>
+
+        <div class="thu">thu</div>
+
+        <div class="fri">fri</div>
+
+        <div class="sat">sat</div>
+
+        <div class="sun">sun</div>
+      </div>
+    </main>
   </body>
 </html>
