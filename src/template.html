@@ -7,32 +7,29 @@
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-      <div class="pagebar">Weather App</div>
+    <div class="pagebar">Weather App</div>
     <main>
+      <form class="weather-form">
+        <input
+          type="text"
+          class="localization-input"
+          id="localization"
+          name="localization"
+          minlength="3"
+          maxlength="50"
+          placeholder="Localization"
+          required
+        />
 
-      <div class="search-div">
-        <form class="weather-form">
-          <input
-            type="text"
-            class="localization-input"
-            id="localization"
-            name="localization"
-            minlength="3"
-            maxlength="50"
-            placeholder="Localization"
-            required
-          />
+        <button type="submit" class="search-btn">Search</button>
 
-          <button type="submit" class="search-btn">Search</button>
-
-          <button class="auto-loc">loc</button>
-        </form>
-      </div>
+        <button class="auto-loc">loc</button>
+      </form>
 
       <div class="scales-btns">
-        <button class="cel"></button>
+        <button class="cel">cel</button>
 
-        <button class="fah"></button>
+        <button class="fah">fah</button>
       </div>
 
       <div class="current-weather">
@@ -42,31 +39,67 @@
 
         <span class="current-icon">CLOUD</span>
 
-        <h2 class="current-temp">temp</h2>
+        <div class="current-temp">
+          <h2>temp</h2>
+          <h3>med</h3>
+        </div>
 
-        <h3 class="current-feel">feel</h3>
+        <div class="current-feel">
+          <h2>feel</h2>
+          <h3>med</h3>
+        </div>
 
-        <h3 class="current-humi">humi</h3>
+        <div class="current-humi">
+          <h2>humi</h2>
+          <h3>med</h3>
+        </div>
 
-        <h3 class="current-wind">wind</h3>
+        <div class="current-wind">
+          <h2>wind</h2>
+          <h3>med</h3>
+        </div>
 
-        <h3 class="current-dew">dew</h3>
+        <div class="current-dew">
+          <h2>dew</h2>
+          <h3>med</h3>
+        </div>
       </div>
 
       <div class="week-days">
-        <div class="mon">mon</div>
+        <div class="mon">
+          <h2>mon</h2>
+          <h3>min|max</h3>
+        </div>
 
-        <div class="tue">tue</div>
+        <div class="tue">
+          <h2>tue</h2>
+          <h3>min|max</h3>
+        </div>
 
-        <div class="wed">wed</div>
+        <div class="wed">
+          <h2>wed</h2>
+          <h3>min|max</h3>
+        </div>
 
-        <div class="thu">thu</div>
+        <div class="thu">
+          <h2>thu</h2>
+          <h3>min|max</h3>
+        </div>
 
-        <div class="fri">fri</div>
+        <div class="fri">
+          <h2>fri</h2>
+          <h3>min|max</h3>
+        </div>
 
-        <div class="sat">sat</div>
+        <div class="sat">
+          <h2>sat</h2>
+          <h3>min|max</h3>
+        </div>
 
-        <div class="sun">sun</div>
+        <div class="sun">
+          <h2>sun</h2>
+          <h3>min|max</h3>
+        </div>
       </div>
     </main>
   </body>

@@ -27,26 +27,131 @@ body {
 
 main {
   display: grid;
+  gap: 15px;
   grid-template-columns: 5fr 2fr;
   grid-template-rows: 1fr 3fr 1fr;
   grid-template-areas: "search scales" "weather weather" "week week";
   width: 1050px;
   height: 750px;
-  border: 2px solid white;
+  border-radius: 15px;
 }
 
-.search-div {
+main > * {
+  width: 100%;
+  height: 100%;
+  border: 2px solid white;
+  border-radius: 15px;
+  padding: 25px;
+}
+
+.weather-form {
   grid-area: search;
+  display: grid;
+  justify-content: center;
+  align-items: center;
+  gap: 25px;
+  grid-template-columns: 3fr 1.25fr 0.75fr;
+  grid-template-rows: 1fr;
+  grid-template-areas: "input submit auto";
+}
+
+.weather-form > * {
+  height: 100%;
+}
+
+.localization-input {
+  grid-area: input;
+}
+
+.search-btn {
+  grid-area: submit;
+}
+
+.auto-loc {
+  grid-area: auto;
 }
 
 .scales-btns {
   grid-area: scales;
+  display: flex;
+  gap: 25px;
+  justify-content: center;
+  align-items: center;
+}
+
+.scales-btns > * {
+  width: 100%;
+  height: 100%;
 }
 
 .current-weather {
   grid-area: weather;
+  display: grid;
+  gap: 25px;
+  grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+  grid-template-rows: 1fr 0.5fr 2.5fr 1fr;
+  grid-template-areas: "address address address address address" "condition condition condition condition condition" "icon icon icon icon icon" "humi feel temp wind dew";
+}
+
+.current-weather > * {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: white;
+  height: 100%;
+}
+
+.current-temp,
+.current-feel,
+.current-humi,
+.current-wind,
+.current-dew {
+  display: flex;
+  flex-direction: column;
+}
+
+.current-address {
+  grid-area: address;
+}
+
+.current-condition {
+  grid-area: condition;
+}
+
+.current-icon {
+  grid-area: icon;
+}
+
+.current-temp {
+  grid-area: temp;
+}
+
+.current-feel {
+  grid-area: feel;
+}
+
+.current-humi {
+  grid-area: humi;
+}
+
+.current-wind {
+  grid-area: wind;
 }
 
 .week-days {
   grid-area: week;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+}
+
+.week-days > * {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: white;
+  width: 100%;
+  height: 100%;
 }
