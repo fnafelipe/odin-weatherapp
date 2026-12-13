@@ -1,8 +1,7 @@
-
 export class ApiRequester {
-  static async requestApiPromise(city) {
+  static async requestApiPromise(localization) {
     try {
-      const url = `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${city}?key=QP467N2UMJL8FEAAPML2ANP9Y`;
+      const url = `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${localization}?key=QP467N2UMJL8FEAAPML2ANP9Y`;
 
       const response = await fetch(url);
 
@@ -10,11 +9,11 @@ export class ApiRequester {
 
       const data = await response.json();
 
-      console.log(data);
-      console.log(this.#formatApiData(data));
+      return this.#formatApiData(data);
     } catch (err) {
-      console.log("erro!");
       console.log(err);
+
+      return "erro";
     }
   }
 
