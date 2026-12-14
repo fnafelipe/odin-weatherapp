@@ -9,6 +9,8 @@ export class ApiRequester {
 
       const data = await response.json();
 
+      console.log(data);
+
       return this.#formatApiData(data);
     } catch (err) {
       console.log(err);
@@ -22,7 +24,7 @@ export class ApiRequester {
       resolvedAddress: data.resolvedAddress,
       description: data.description,
       currentConditions: {
-        condition: data.currentConditions.condition,
+        condition: data.currentConditions.conditions,
         icon: data.currentConditions.icon,
         feelslike: data.currentConditions.feelslike,
         humidity: data.currentConditions.humidity,

@@ -144,6 +144,7 @@ main button, main input {
 
 .current-icon {
   grid-area: icon;
+  font-size: 50px;
 }
 
 .current-temp {
