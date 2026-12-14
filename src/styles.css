@@ -5,6 +5,7 @@
   margin: 0;
   padding: 0;
   font-family: "Bricolage Grotesque";
+  --white-translucent: rgba(255, 255, 255, 0.2)
 }
 
 html,
@@ -14,7 +15,7 @@ body {
   gap: 5px;
   width: 100%;
   height: 100%;
-  background-color: lightskyblue;
+  background-color: mediumblue;
   justify-content: center;
   align-items: center;
 }
@@ -42,6 +43,22 @@ main > * {
   border: 2px solid white;
   border-radius: 15px;
   padding: 25px;
+  background-color: var(--white-translucent);
+  font-weight: bold;
+}
+
+main button:hover {
+  cursor: pointer;
+  opacity: 0.5;
+}
+
+main button, main input {
+  height: 100%;
+  border: 2px solid white;
+  border-radius: 15px;
+  color: white;
+  background-color: var(--white-translucent);
+  font-size: 35px;
 }
 
 .weather-form {
@@ -55,12 +72,18 @@ main > * {
   grid-template-areas: "input submit auto";
 }
 
-.weather-form > * {
-  height: 100%;
-}
-
 .localization-input {
   grid-area: input;
+  padding-left: 25px;
+}
+
+.localization-input::placeholder {
+  color: white;
+}
+
+.localization-input:focus {
+  outline: none;
+  border: 2px solid;
 }
 
 .search-btn {
@@ -97,7 +120,8 @@ main > * {
   display: flex;
   justify-content: center;
   align-items: center;
-  background-color: white;
+  color: white;
+  font-weight: bold;
   height: 100%;
 }
 
@@ -151,7 +175,7 @@ main > * {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  background-color: white;
+  color: white;
   width: 100%;
   height: 100%;
 }
