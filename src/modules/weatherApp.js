@@ -55,6 +55,7 @@ const WEATHER_COLORS = {
 export class WeatherApp {
   #background;
   #weatherForm;
+  #autoLocBtn;
   #currentAddress;
   #currentCondition;
   #currentIcon;
@@ -75,6 +76,8 @@ export class WeatherApp {
     this.#background = document.querySelector("body");
 
     this.#weatherForm = document.querySelector(".weather-form");
+
+    this.#autoLocBtn = document.querySelector(".auto-loc");
 
     this.#currentAddress = document.querySelector(".current-address");
 
@@ -109,58 +112,76 @@ export class WeatherApp {
     this.#bindEvents();
   }
 
+  async #searchLocalization(localizationToSearch) {
+    const localizationObj =
+      await ApiRequester.requestApiPromise(localizationToSearch);
+
+    this.#displayWeather(localizationObj);
+  }
+
+  #displayWeather(localizationObj) {
+    this.#background.style.background =
+      WEATHER_COLORS[localizationObj.currentConditions.icon];
+
+    this.#currentAddress.textContent = localizationObj.resolvedAddress;
+
+    this.#currentCondition.textContent =
+      localizationObj.currentConditions.condition;
+
+    this.#currentIcon.textContent =
+      WEATHER_ICONS[localizationObj.currentConditions.icon];
+
+    this.#currentTemp.textContent = localizationObj.currentConditions.temp;
+
+    this.#currentFeel.textContent = localizationObj.currentConditions.feelslike;
+
+    this.#currentHumi.textContent = localizationObj.currentConditions.humidity;
+
+    this.#currentWind.textContent = localizationObj.currentConditions.windspeed;
+
+    this.#currentDew.textContent = localizationObj.currentConditions.dew;
+
+    this.#displayWeek(localizationObj);
+  }
+
+  #displayWeek(localizationObj) {
+    this.#mon.textContent = `${localizationObj.days[0].tempmin} | ${localizationObj.days[0].tempmax}`;
+
+    this.#tue.textContent = `${localizationObj.days[1].tempmin} | ${localizationObj.days[1].tempmax}`;
+
+    this.#wed.textContent = `${localizationObj.days[2].tempmin} | ${localizationObj.days[2].tempmax}`;
+
+    this.#thu.textContent = `${localizationObj.days[3].tempmin} | ${localizationObj.days[3].tempmax}`;
+
+    this.#fri.textContent = `${localizationObj.days[4].tempmin} | ${localizationObj.days[4].tempmax}`;
+
+    this.#sat.textContent = `${localizationObj.days[5].tempmin} | ${localizationObj.days[5].tempmax}`;
+
+    this.#sun.textContent = `${localizationObj.days[6].tempmin} | ${localizationObj.days[6].tempmax}`;
+  }
+
   #bindEvents() {
-    this.#weatherForm.addEventListener("submit", async (event) => {
+    this.#weatherForm.addEventListener("submit", (event) => {
       event.preventDefault();
 
       const formData = new FormData(event.target);
 
       const localizationToSearch = formData.get("localization");
 
-      const localizationObj =
-        await ApiRequester.requestApiPromise(localizationToSearch);
-
       this.#weatherForm.reset();
 
-      console.log(localizationObj);
+      this.#searchLocalization(localizationToSearch);
+    });
 
-      this.#background.style.background =
-        WEATHER_COLORS[localizationObj.currentConditions.icon];
+    this.#autoLocBtn.addEventListener("click", () => {
+      if (!navigator.geolocation) return;
 
-      this.#currentAddress.textContent = localizationObj.resolvedAddress;
+      navigator.geolocation.getCurrentPosition((position) => {
+        const latitude = position.coords.latitude;
+        const longitude = position.coords.longitude;
 
-      this.#currentCondition.textContent =
-        localizationObj.currentConditions.condition;
-
-      this.#currentIcon.textContent =
-        WEATHER_ICONS[localizationObj.currentConditions.icon];
-
-      this.#currentTemp.textContent = localizationObj.currentConditions.temp;
-
-      this.#currentFeel.textContent =
-        localizationObj.currentConditions.feelslike;
-
-      this.#currentHumi.textContent =
-        localizationObj.currentConditions.humidity;
-
-      this.#currentWind.textContent =
-        localizationObj.currentConditions.windspeed;
-
-      this.#currentDew.textContent = localizationObj.currentConditions.dew;
-
-      this.#mon.textContent = `${localizationObj.days[0].tempmin} | ${localizationObj.days[0].tempmax}`;
-
-      this.#tue.textContent = `${localizationObj.days[1].tempmin} | ${localizationObj.days[1].tempmax}`;
-
-      this.#wed.textContent = `${localizationObj.days[2].tempmin} | ${localizationObj.days[2].tempmax}`;
-
-      this.#thu.textContent = `${localizationObj.days[3].tempmin} | ${localizationObj.days[3].tempmax}`;
-
-      this.#fri.textContent = `${localizationObj.days[4].tempmin} | ${localizationObj.days[4].tempmax}`;
-
-      this.#sat.textContent = `${localizationObj.days[5].tempmin} | ${localizationObj.days[5].tempmax}`;
-
-      this.#sun.textContent = `${localizationObj.days[6].tempmin} | ${localizationObj.days[6].tempmax}`;
+        this.#searchLocalization(`${latitude}, ${longitude}`);
+      });
     });
   }
 }
