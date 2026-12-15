@@ -5,7 +5,7 @@
   margin: 0;
   padding: 0;
   font-family: "Bricolage Grotesque";
-  --white-translucent: rgba(255, 255, 255, 0.2)
+  --white-translucent: rgba(255, 255, 255, 0.2);
 }
 
 html,
@@ -15,7 +15,7 @@ body {
   gap: 5px;
   width: 100%;
   height: 100%;
-  background-color: mediumblue;
+  background: gray;
   justify-content: center;
   align-items: center;
 }
@@ -52,7 +52,8 @@ main button:hover {
   opacity: 0.5;
 }
 
-main button, main input {
+main button,
+main input {
   height: 100%;
   border: 2px solid white;
   border-radius: 15px;
@@ -144,7 +145,7 @@ main button, main input {
 
 .current-icon {
   grid-area: icon;
-  font-size: 50px;
+  font-size: 100px;
 }
 
 .current-temp {

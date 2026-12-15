@@ -1,6 +1,59 @@
 import { ApiRequester } from "./apiRequester.js";
 
+const WEATHER_ICONS = {
+  "clear-day": "\u{2600}\u{FE0F}", // ☀️
+  "clear-night": "\u{1F319}", // 🌙
+  "partly-cloudy-day": "\u{26C5}", // ⛅
+  "partly-cloudy-night": "\u{2601}\u{FE0F}", //
+  cloudy: "\u{2601}\u{FE0F}", //
+  rain: "\u{1F327}\u{FE0F}", //
+  thunder: "\u{26A1}", // ⚡
+  "thunder-rain": "\u{26C8}\u{FE0F}", // ⛈️
+  "thunder-showers-day": "\u{26C8}\u{FE0F}", // ⛈️
+  "thunder-showers-night": "\u{26C8}\u{FE0F}", //
+  "showers-day": "\u{1F326}\u{FE0F}", //
+  "showers-night": "\u{1F327}\u{FE0F}", //
+  snow: "\u{2744}\u{FE0F}", // ❄️
+  "snow-showers-day": "\u{1F328}\u{FE0F}", // 🌨️
+  "snow-showers-night": "\u{1F328}\u{FE0F}", // 🌨️
+  hail: "\u{1F9CA}", //
+  wind: "\u{1F4A8}", // 💨
+  fog: "\u{1F32B}\u{FE0F}", // 🌫️
+  default: "\u{1F324}\u{FE0F}", // 🌤️
+};
+const WEATHER_COLORS = {
+  "clear-day": "linear-gradient(160deg, #1e3c72 0%, #2a5298 45%, #56ccf2 100%)",
+  "clear-night":
+    "linear-gradient(180deg, #090d16 0%, #162238 55%, #243b55 100%)",
+  "partly-cloudy-day":
+    "linear-gradient(160deg, #3a7bd5 0%, #6bb5ff 60%, #f3d098 100%)",
+  "partly-cloudy-night":
+    "linear-gradient(170deg, #141e30 0%, #243b55 60%, #3b4d63 100%)",
+  cloudy: "linear-gradient(165deg, #4b5d67 0%, #6e8594 55%, #9cb0bd 100%)",
+  rain: "linear-gradient(175deg, #1f2d3a 0%, #334d5c 50%, #486b7a 100%)",
+  thunder: "linear-gradient(170deg, #14151f 0%, #2b2840 55%, #4a4563 100%)",
+  "thunder-rain":
+    "linear-gradient(170deg, #14151f 0%, #2b2840 55%, #4a4563 100%)",
+  "thunder-showers-day":
+    "linear-gradient(170deg, #1f2336 0%, #383c59 55%, #5c6282 100%)",
+  "thunder-showers-night":
+    "linear-gradient(170deg, #0d0e14 0%, #1e1c2e 55%, #34304a 100%)",
+  "showers-day":
+    "linear-gradient(165deg, #2c4c69 0%, #4b79a1 55%, #7ba4c7 100%)",
+  "showers-night":
+    "linear-gradient(175deg, #121c26 0%, #233647 55%, #375169 100%)",
+  snow: "linear-gradient(160deg, #7492b5 0%, #acc4de 50%, #e6f0fa 100%)",
+  "snow-showers-day":
+    "linear-gradient(160deg, #7492b5 0%, #acc4de 50%, #e6f0fa 100%)",
+  "snow-showers-night":
+    "linear-gradient(170deg, #1c2836 0%, #35495e 55%, #58728c 100%)",
+  wind: "linear-gradient(150deg, #2193b0 0%, #48b1bf 55%, #8de0e6 100%)",
+  fog: "linear-gradient(180deg, #636e72 0%, #95a5a6 55%, #cfd8dc 100%)",
+  default: "linear-gradient(160deg, #2980b9 0%, #6dd5fa 100%)",
+};
+
 export class WeatherApp {
+  #background;
   #weatherForm;
   #currentAddress;
   #currentCondition;
@@ -19,6 +72,8 @@ export class WeatherApp {
   #sun;
 
   constructor() {
+    this.#background = document.querySelector("body");
+
     this.#weatherForm = document.querySelector(".weather-form");
 
     this.#currentAddress = document.querySelector(".current-address");
@@ -51,7 +106,33 @@ export class WeatherApp {
       const localizationObj =
         await ApiRequester.requestApiPromise(localizationToSearch);
 
+      this.#weatherForm.reset();
+
       console.log(localizationObj);
+
+      this.#background.style.background =
+        WEATHER_COLORS[localizationObj.currentConditions.icon];
+
+      this.#currentAddress.textContent = localizationObj.resolvedAddress;
+
+      this.#currentCondition.textContent =
+        localizationObj.currentConditions.condition;
+
+      this.#currentIcon.textContent =
+        WEATHER_ICONS[localizationObj.currentConditions.icon];
+
+      this.#currentTemp.textContent = localizationObj.currentConditions.temp;
+
+      this.#currentFeel.textContent =
+        localizationObj.currentConditions.feelslike;
+
+      this.#currentHumi.textContent =
+        localizationObj.currentConditions.humidity;
+
+      this.#currentWind.textContent =
+        localizationObj.currentConditions.windspeed;
+
+      this.#currentDew.textContent = localizationObj.currentConditions.dew;
     });
   }
 }

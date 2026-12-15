@@ -21,7 +21,9 @@ export class ApiRequester {
 
   static #formatApiData(data) {
     return {
-      resolvedAddress: data.resolvedAddress,
+      resolvedAddress:
+        data.resolvedAddress.charAt(0).toUpperCase() +
+        data.resolvedAddress.slice(1),
       description: data.description,
       currentConditions: {
         condition: data.currentConditions.conditions,
