@@ -92,6 +92,20 @@ export class WeatherApp {
 
     this.#currentDew = document.querySelector(".current-dew h3");
 
+    this.#mon = document.querySelector(".mon h3");
+
+    this.#tue = document.querySelector(".tue h3");
+
+    this.#wed = document.querySelector(".wed h3");
+
+    this.#thu = document.querySelector(".thu h3");
+
+    this.#fri = document.querySelector(".fri h3");
+
+    this.#sat = document.querySelector(".sat h3");
+
+    this.#sun = document.querySelector(".sun h3");
+
     this.#bindEvents();
   }
 
@@ -133,6 +147,20 @@ export class WeatherApp {
         localizationObj.currentConditions.windspeed;
 
       this.#currentDew.textContent = localizationObj.currentConditions.dew;
+
+      this.#mon.textContent = `${localizationObj.days[0].tempmin} | ${localizationObj.days[0].tempmax}`;
+
+      this.#tue.textContent = `${localizationObj.days[1].tempmin} | ${localizationObj.days[1].tempmax}`;
+
+      this.#wed.textContent = `${localizationObj.days[2].tempmin} | ${localizationObj.days[2].tempmax}`;
+
+      this.#thu.textContent = `${localizationObj.days[3].tempmin} | ${localizationObj.days[3].tempmax}`;
+
+      this.#fri.textContent = `${localizationObj.days[4].tempmin} | ${localizationObj.days[4].tempmax}`;
+
+      this.#sat.textContent = `${localizationObj.days[5].tempmin} | ${localizationObj.days[5].tempmax}`;
+
+      this.#sun.textContent = `${localizationObj.days[6].tempmin} | ${localizationObj.days[6].tempmax}`;
     });
   }
 }
