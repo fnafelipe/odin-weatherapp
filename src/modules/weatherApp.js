@@ -139,7 +139,7 @@ export class WeatherApp {
     return Number(fahrenheit.toFixed(1));
   }
 
-  #changeScaleToFahrenheit() {
+  #changeCurrentInfoToFahrenheit() {
     if (this.#currentScale === "F") return;
 
     this.#currentInfo.currentConditions.temp = this.#celsiusToFahrenheit(
@@ -158,18 +158,19 @@ export class WeatherApp {
       day.tempmin = this.#celsiusToFahrenheit(day.tempmin);
       day.tempmax = this.#celsiusToFahrenheit(day.tempmax);
     });
-
-    this.#currentScale = "F";
-
     this.#displayWeather();
   }
 
+  #changeScaleToFahrenheit() {
+    this.#currentScale = "F";
+  }
+
   #fahrenheitToCelsius(fahrenheit) {
-    const celsius = ((fahrenheit - 32) * 5) / 9;
+    const celsius = (fahrenheit - 32) * (5 / 9);
     return Number(celsius.toFixed(1));
   }
 
-  #changeScaleToCelsius() {
+  #changeCurrentInfoToCelsius() {
     if (this.#currentScale === "C") return;
 
     this.#currentInfo.currentConditions.temp = this.#fahrenheitToCelsius(
@@ -189,16 +190,18 @@ export class WeatherApp {
       day.tempmax = this.#fahrenheitToCelsius(day.tempmax);
     });
 
-    this.#currentScale = "C";
-
     this.#displayWeather();
+  }
+
+  #changeScaleToCelsius() {
+    this.#currentScale = "C";
   }
 
   #checkScaleForResponse() {
     if (this.#currentScale === "F") return;
 
     if (this.#currentScale === "C") {
-      this.#changeScaleToCelsius();
+      this.#changeCurrentInfoToCelsius();
     }
   }
 
@@ -212,7 +215,9 @@ export class WeatherApp {
       this.#checkScaleForResponse();
 
       this.#displayWeather();
-    } catch (e) {}
+    } catch (e) {
+      alert("Localization not found!");
+    }
   }
 
   #displayWeather() {
@@ -287,10 +292,12 @@ export class WeatherApp {
     });
 
     this.#celsiusBtn.addEventListener("click", () => {
+      this.#changeCurrentInfoToCelsius();
       this.#changeScaleToCelsius();
     });
 
     this.#fahrenheitBtn.addEventListener("click", () => {
+      this.#changeCurrentInfoToFahrenheit();
       this.#changeScaleToFahrenheit();
     });
   }
