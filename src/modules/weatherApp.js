@@ -53,9 +53,14 @@ const WEATHER_COLORS = {
 };
 
 export class WeatherApp {
+  #currentInfo;
+  #currentScale;
   #background;
   #weatherForm;
   #autoLocBtn;
+  #celsiusBtn;
+  #fahrenheitBtn;
+  #currentWeather;
   #currentAddress;
   #currentCondition;
   #currentIcon;
@@ -64,6 +69,7 @@ export class WeatherApp {
   #currentHumi;
   #currentWind;
   #currentDew;
+  #weekDays;
   #mon;
   #tue;
   #wed;
@@ -73,11 +79,19 @@ export class WeatherApp {
   #sun;
 
   constructor() {
+    this.#currentInfo = undefined;
+
+    this.#currentScale = "F";
+
     this.#background = document.querySelector("body");
 
     this.#weatherForm = document.querySelector(".weather-form");
 
     this.#autoLocBtn = document.querySelector(".auto-loc");
+
+    this.#celsiusBtn = document.querySelector(".cel");
+
+    this.#fahrenheitBtn = document.querySelector(".fah");
 
     this.#currentAddress = document.querySelector(".current-address");
 
@@ -94,6 +108,14 @@ export class WeatherApp {
     this.#currentWind = document.querySelector(".current-wind h3");
 
     this.#currentDew = document.querySelector(".current-dew h3");
+
+    this.#currentWeather = document.querySelector(".current-weather");
+
+    this.#currentWeather.style.display = "none";
+
+    this.#weekDays = document.querySelector(".week-days");
+
+    this.#weekDays.style.display = "none";
 
     this.#mon = document.querySelector(".mon h3");
 
@@ -112,52 +134,132 @@ export class WeatherApp {
     this.#bindEvents();
   }
 
-  async #searchLocalization(localizationToSearch) {
-    const localizationObj =
-      await ApiRequester.requestApiPromise(localizationToSearch);
-
-    this.#displayWeather(localizationObj);
+  #celsiusToFahrenheit(celsius) {
+    const fahrenheit = (celsius * 9) / 5 + 32;
+    return Number(fahrenheit.toFixed(1));
   }
 
-  #displayWeather(localizationObj) {
-    this.#background.style.background =
-      WEATHER_COLORS[localizationObj.currentConditions.icon];
+  #changeScaleToFahrenheit() {
+    if (this.#currentScale === "F") return;
 
-    this.#currentAddress.textContent = localizationObj.resolvedAddress;
+    this.#currentInfo.currentConditions.temp = this.#celsiusToFahrenheit(
+      this.#currentInfo.currentConditions.temp,
+    );
+
+    this.#currentInfo.currentConditions.feelslike = this.#celsiusToFahrenheit(
+      this.#currentInfo.currentConditions.feelslike,
+    );
+
+    this.#currentInfo.currentConditions.dew = this.#celsiusToFahrenheit(
+      this.#currentInfo.currentConditions.dew,
+    );
+
+    this.#currentInfo.days.map((day) => {
+      day.tempmin = this.#celsiusToFahrenheit(day.tempmin);
+      day.tempmax = this.#celsiusToFahrenheit(day.tempmax);
+    });
+
+    this.#currentScale = "F";
+
+    this.#displayWeather();
+  }
+
+  #fahrenheitToCelsius(fahrenheit) {
+    const celsius = ((fahrenheit - 32) * 5) / 9;
+    return Number(celsius.toFixed(1));
+  }
+
+  #changeScaleToCelsius() {
+    if (this.#currentScale === "C") return;
+
+    this.#currentInfo.currentConditions.temp = this.#fahrenheitToCelsius(
+      this.#currentInfo.currentConditions.temp,
+    );
+
+    this.#currentInfo.currentConditions.feelslike = this.#fahrenheitToCelsius(
+      this.#currentInfo.currentConditions.feelslike,
+    );
+
+    this.#currentInfo.currentConditions.dew = this.#fahrenheitToCelsius(
+      this.#currentInfo.currentConditions.dew,
+    );
+
+    this.#currentInfo.days.map((day) => {
+      day.tempmin = this.#fahrenheitToCelsius(day.tempmin);
+      day.tempmax = this.#fahrenheitToCelsius(day.tempmax);
+    });
+
+    this.#currentScale = "C";
+
+    this.#displayWeather();
+  }
+
+  #checkScaleForResponse() {
+    if (this.#currentScale === "F") return;
+
+    if (this.#currentScale === "C") {
+      this.#changeScaleToCelsius();
+    }
+  }
+
+  async #searchLocalization(localizationToSearch) {
+    try {
+      this.#currentInfo =
+        await ApiRequester.requestApiPromise(localizationToSearch);
+
+      console.log(this.#currentInfo);
+
+      this.#checkScaleForResponse();
+
+      this.#displayWeather();
+    } catch (e) {}
+  }
+
+  #displayWeather() {
+    this.#currentWeather.style.display = "";
+    this.#weekDays.style.display = "";
+
+    this.#background.style.background =
+      WEATHER_COLORS[this.#currentInfo.currentConditions.icon];
+
+    this.#currentAddress.textContent = this.#currentInfo.resolvedAddress;
 
     this.#currentCondition.textContent =
-      localizationObj.currentConditions.condition;
+      this.#currentInfo.currentConditions.condition;
 
     this.#currentIcon.textContent =
-      WEATHER_ICONS[localizationObj.currentConditions.icon];
+      WEATHER_ICONS[this.#currentInfo.currentConditions.icon];
 
-    this.#currentTemp.textContent = localizationObj.currentConditions.temp;
+    this.#currentTemp.textContent = this.#currentInfo.currentConditions.temp;
 
-    this.#currentFeel.textContent = localizationObj.currentConditions.feelslike;
+    this.#currentFeel.textContent =
+      this.#currentInfo.currentConditions.feelslike;
 
-    this.#currentHumi.textContent = localizationObj.currentConditions.humidity;
+    this.#currentHumi.textContent =
+      this.#currentInfo.currentConditions.humidity;
 
-    this.#currentWind.textContent = localizationObj.currentConditions.windspeed;
+    this.#currentWind.textContent =
+      this.#currentInfo.currentConditions.windspeed;
 
-    this.#currentDew.textContent = localizationObj.currentConditions.dew;
+    this.#currentDew.textContent = this.#currentInfo.currentConditions.dew;
 
-    this.#displayWeek(localizationObj);
+    this.#displayWeek();
   }
 
-  #displayWeek(localizationObj) {
-    this.#mon.textContent = `${localizationObj.days[0].tempmin} | ${localizationObj.days[0].tempmax}`;
+  #displayWeek() {
+    this.#mon.textContent = `${this.#currentInfo.days[0].tempmin} | ${this.#currentInfo.days[0].tempmax}`;
 
-    this.#tue.textContent = `${localizationObj.days[1].tempmin} | ${localizationObj.days[1].tempmax}`;
+    this.#tue.textContent = `${this.#currentInfo.days[1].tempmin} | ${this.#currentInfo.days[1].tempmax}`;
 
-    this.#wed.textContent = `${localizationObj.days[2].tempmin} | ${localizationObj.days[2].tempmax}`;
+    this.#wed.textContent = `${this.#currentInfo.days[2].tempmin} | ${this.#currentInfo.days[2].tempmax}`;
 
-    this.#thu.textContent = `${localizationObj.days[3].tempmin} | ${localizationObj.days[3].tempmax}`;
+    this.#thu.textContent = `${this.#currentInfo.days[3].tempmin} | ${this.#currentInfo.days[3].tempmax}`;
 
-    this.#fri.textContent = `${localizationObj.days[4].tempmin} | ${localizationObj.days[4].tempmax}`;
+    this.#fri.textContent = `${this.#currentInfo.days[4].tempmin} | ${this.#currentInfo.days[4].tempmax}`;
 
-    this.#sat.textContent = `${localizationObj.days[5].tempmin} | ${localizationObj.days[5].tempmax}`;
+    this.#sat.textContent = `${this.#currentInfo.days[5].tempmin} | ${this.#currentInfo.days[5].tempmax}`;
 
-    this.#sun.textContent = `${localizationObj.days[6].tempmin} | ${localizationObj.days[6].tempmax}`;
+    this.#sun.textContent = `${this.#currentInfo.days[6].tempmin} | ${this.#currentInfo.days[6].tempmax}`;
   }
 
   #bindEvents() {
@@ -182,6 +284,14 @@ export class WeatherApp {
 
         this.#searchLocalization(`${latitude}, ${longitude}`);
       });
+    });
+
+    this.#celsiusBtn.addEventListener("click", () => {
+      this.#changeScaleToCelsius();
+    });
+
+    this.#fahrenheitBtn.addEventListener("click", () => {
+      this.#changeScaleToFahrenheit();
     });
   }
 }
