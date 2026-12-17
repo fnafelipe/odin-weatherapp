@@ -140,8 +140,6 @@ export class WeatherApp {
   }
 
   #changeCurrentInfoToFahrenheit() {
-    if (this.#currentScale === "F") return;
-
     this.#currentInfo.currentConditions.temp = this.#celsiusToFahrenheit(
       this.#currentInfo.currentConditions.temp,
     );
@@ -158,7 +156,6 @@ export class WeatherApp {
       day.tempmin = this.#celsiusToFahrenheit(day.tempmin);
       day.tempmax = this.#celsiusToFahrenheit(day.tempmax);
     });
-    this.#displayWeather();
   }
 
   #changeScaleToFahrenheit() {
@@ -171,8 +168,6 @@ export class WeatherApp {
   }
 
   #changeCurrentInfoToCelsius() {
-    if (this.#currentScale === "C") return;
-
     this.#currentInfo.currentConditions.temp = this.#fahrenheitToCelsius(
       this.#currentInfo.currentConditions.temp,
     );
@@ -189,8 +184,6 @@ export class WeatherApp {
       day.tempmin = this.#fahrenheitToCelsius(day.tempmin);
       day.tempmax = this.#fahrenheitToCelsius(day.tempmax);
     });
-
-    this.#displayWeather();
   }
 
   #changeScaleToCelsius() {
@@ -292,13 +285,17 @@ export class WeatherApp {
     });
 
     this.#celsiusBtn.addEventListener("click", () => {
+      if (this.#currentScale === "C" || this.#currentInfo === undefined) return;
       this.#changeCurrentInfoToCelsius();
       this.#changeScaleToCelsius();
+      this.#displayWeather();
     });
 
     this.#fahrenheitBtn.addEventListener("click", () => {
+      if (this.#currentScale === "F" || this.#currentInfo === undefined) return;
       this.#changeCurrentInfoToFahrenheit();
       this.#changeScaleToFahrenheit();
+      this.#displayWeather();
     });
   }
 }
