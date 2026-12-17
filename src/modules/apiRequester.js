@@ -9,13 +9,10 @@ export class ApiRequester {
 
       const data = await response.json();
 
-      console.log(data);
-
       return this.#formatApiData(data);
     } catch (err) {
-      console.log(err);
 
-      return "erro";
+      throw err;
     }
   }
 

@@ -85,6 +85,8 @@ export class WeatherApp {
 
     this.#background = document.querySelector("body");
 
+    this.#background.style.background = WEATHER_COLORS.default;
+
     this.#weatherForm = document.querySelector(".weather-form");
 
     this.#autoLocBtn = document.querySelector(".auto-loc");
@@ -152,7 +154,7 @@ export class WeatherApp {
       this.#currentInfo.currentConditions.dew,
     );
 
-    this.#currentInfo.days.map((day) => {
+    this.#currentInfo.days.forEach((day) => {
       day.tempmin = this.#celsiusToFahrenheit(day.tempmin);
       day.tempmax = this.#celsiusToFahrenheit(day.tempmax);
     });
@@ -180,7 +182,7 @@ export class WeatherApp {
       this.#currentInfo.currentConditions.dew,
     );
 
-    this.#currentInfo.days.map((day) => {
+    this.#currentInfo.days.forEach((day) => {
       day.tempmin = this.#fahrenheitToCelsius(day.tempmin);
       day.tempmax = this.#fahrenheitToCelsius(day.tempmax);
     });
@@ -202,8 +204,6 @@ export class WeatherApp {
     try {
       this.#currentInfo =
         await ApiRequester.requestApiPromise(localizationToSearch);
-
-      console.log(this.#currentInfo);
 
       this.#checkScaleForResponse();
 
