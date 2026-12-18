@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weather App</title>
+  <script defer src="main.js"></script></head>
+  <body>
+    <div class="pagebar">Weather App</div>
+    <main>
+      <form class="weather-form">
+        <input
+          type="text"
+          class="localization-input"
+          id="localization"
+          name="localization"
+          minlength="3"
+          maxlength="50"
+          placeholder="Localization"
+          autocomplete="off"
+          required
+        />
+
+        <button type="submit" class="search-btn">Search</button>
+
+        <button class="auto-loc" type="button">
+          <svg width="50" height="50" viewBox="0 -1 24 24" fill="white" xmlns="http://w3.org">
+            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+          </svg>
+        </button>
+      </form>
+
+      <div class="scales-btns">
+        <button class="cel">°C</button>
+
+        <button class="fah">°F</button>
+      </div>
+
+      <div class="current-weather">
+        <h1 class="current-address"></h1>
+
+        <h2 class="current-condition"></h2>
+
+        <div class="current-icon"></div>
+
+        <div class="current-temp">
+          <h2>temperature</h2>
+          <h3></h3>
+        </div>
+
+        <div class="current-feel">
+          <h2>feelslike</h2>
+          <h3></h3>
+        </div>
+
+        <div class="current-humi">
+          <h2>humidity</h2>
+          <h3></h3>
+        </div>
+
+        <div class="current-wind">
+          <h2>windspeed</h2>
+          <h3></h3>
+        </div>
+
+        <div class="current-dew">
+          <h2>dew</h2>
+          <h3></h3>
+        </div>
+      </div>
+
+      <div class="week-days">
+        <div class="mon">
+          <h2>mon</h2>
+          <h3></h3>
+        </div>
+
+        <div class="tue">
+          <h2>tue</h2>
+          <h3></h3>
+        </div>
+
+        <div class="wed">
+          <h2>wed</h2>
+          <h3></h3>
+        </div>
+
+        <div class="thu">
+          <h2>thu</h2>
+          <h3></h3>
+        </div>
+
+        <div class="fri">
+          <h2>fri</h2>
+          <h3></h3>
+        </div>
+
+        <div class="sat">
+          <h2>sat</h2>
+          <h3></h3>
+        </div>
+
+        <div class="sun">
+          <h2>sun</h2>
+          <h3></h3>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
+<!---->
